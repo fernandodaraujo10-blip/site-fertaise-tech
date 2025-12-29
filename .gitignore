@@ -1,0 +1,5 @@
+node_modules
+.firebase
+.DS_Store
+deploy_static
+site_fertaise_export

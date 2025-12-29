@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vendedor de Sucesso | FerTaise Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #C9A24D;
+            --gold-secondary: #D4AF37;
+            --dark-bg: #050505;
+            --dark-card: #0a0805;
+        }
+        body { 
+            background: var(--dark-bg); 
+            color: #f8fafc; 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+        }
+        .gold-text { 
+            background: linear-gradient(135deg, var(--gold-primary) 0%, #f9e272 50%, #b8860b 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .gold-border { border: 1px solid rgba(201, 162, 77, 0.3); }
+        .gold-bg { background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-secondary) 100%); }
+        .glass { 
+            background: rgba(10, 8, 5, 0.85); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.03); 
+        }
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(45deg);
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+        .btn-premium:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+        .benefit-card {
+            background: linear-gradient(145deg, #111111, #080808);
+            border: 1px solid rgba(201, 162, 77, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37]/30">
+
+    <!-- Header -->
+    <nav class="fixed top-0 w-full z-50 glass py-6 px-6 border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="../../index.html" class="flex items-center gap-3 group">
+                <img src="https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Logos%20de%20App%2FFerTaise.png?alt=media&token=ffcd9a64-9908-46c0-b6a6-b058b010e86c" class="h-10 w-auto drop-shadow-[0_0_10px_rgba(201,162,77,0.3)]">
+                <span class="font-black text-white text-lg tracking-tighter uppercase group-hover:text-white transition-colors">FerTaise <span class="text-[#D4AF37]">Tech</span></span>
+            </a>
+            <a href="../../index.html" class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-[#D4AF37] transition-all">
+                <i class="fas fa-arrow-left mr-2"></i> Portal de Apps
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="pt-48 pb-24 px-6 relative">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-[#D4AF37]/5 blur-[120px] rounded-full -z-10"></div>
+        
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                
+                <!-- App Visual -->
+                <div class="relative order-2 lg:order-1">
+                    <div class="absolute inset-0 bg-[#C9A24D]/10 blur-[80px] rounded-full animate-pulse"></div>
+                    <div class="relative group">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Vendedor%20de%20Sucesso%2FVendedor%20de%20Sucesso%202.png?alt=media&token=3fe2617e-5df6-4446-b546-c2d7871928a4" 
+                             alt="Vendedor de Sucesso" 
+                             class="w-full max-w-[500px] mx-auto object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)] group-hover:scale-[1.02] transition-transform duration-700">
+                        <div class="absolute -bottom-6 -right-6 lg:right-0 glass px-6 py-4 rounded-2xl border border-[#D4AF37]/30 shadow-2xl">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#D4AF37]">
+                                    <i class="fas fa-chart-line text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-black uppercase text-slate-500 tracking-widest">Performance</p>
+                                    <p class="text-white font-bold text-sm tracking-tight">Alta Conversão</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="order-1 lg:order-2">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#C9A24D]/10 border border-[#C9A24D]/20 text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.3em] mb-8">
+                        Performance & Business
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter uppercase leading-[0.95]">
+                        Vendedor de <br/><span class="gold-text">Sucesso</span>
+                    </h1>
+                    <p class="text-xl text-slate-400 mb-10 leading-relaxed font-medium">
+                        Alta performance em vendas começa com método e mentalidade. Desenvolvido para vendedores, empreendedores e equipes que buscam resultados extraordinários.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col gap-4">
+                        <a href="https://wa.me/5512997569426" target="_blank" class="btn-premium gold-bg text-[#0a0805] px-10 py-5 rounded-2xl font-black text-lg shadow-2xl flex items-center justify-center gap-3 active:scale-95 uppercase tracking-widest">
+                            ABRIR APP <i class="fas fa-rocket text-sm"></i>
+                        </a>
+                        <a href="https://fertaisetech10.web.app/" target="_blank" class="btn-premium bg-white/5 border border-white/10 text-white px-10 py-5 rounded-2xl font-black text-lg hover:bg-white/10 transition-all flex items-center justify-center gap-3 active:scale-95 uppercase tracking-widest">
+                            PÁGINA DE VENDAS <i class="fas fa-shopping-bag text-sm"></i>
+                        </a>
+                        <a href="https://wa.me/5512997569426" target="_blank" class="text-slate-400 hover:text-[#D4AF37] font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-colors py-2">
+                            <i class="fab fa-whatsapp"></i> Falar com Suporte VIP
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Benefits Section -->
+    <section class="py-24 px-6 bg-gradient-to-b from-transparent to-[#0a0805]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-black text-white uppercase tracking-tighter mb-4">Potencialize seus <span class="text-[#D4AF37]">Resultados</span></h2>
+                <div class="w-20 h-1 bg-[#D4AF37] mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="benefit-card p-10 rounded-[32px] group hover:border-[#D4AF37]/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] mb-8 group-hover:bg-[#D4AF37] group-hover:text-[#0a0805] transition-all">
+                        <i class="fas fa-brain text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 uppercase tracking-tight">Mentalidade Vencedora</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm font-medium">Desenvolvimento de mindset focado em superação e metas.</p>
+                </div>
+                <div class="benefit-card p-10 rounded-[32px] group hover:border-[#D4AF37]/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] mb-8 group-hover:bg-[#D4AF37] group-hover:text-[#0a0805] transition-all">
+                        <i class="fas fa-bullseye text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 uppercase tracking-tight">Gestão de Metas</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm font-medium">Organização clara e estratégica dos seus resultados diários.</p>
+                </div>
+                <div class="benefit-card p-10 rounded-[32px] group hover:border-[#D4AF37]/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] mb-8 group-hover:bg-[#D4AF37] group-hover:text-[#0a0805] transition-all">
+                        <i class="fas fa-lightbulb text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4 uppercase tracking-tight">Estratégia de Vendas</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm font-medium">Acesso a conteúdos práticos para conversão imediata.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="py-24 px-6 max-w-5xl mx-auto">
+        <div class="glass p-12 md:p-20 rounded-[48px] border border-white/5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+                <i class="fas fa-cogs text-[150px] text-[#D4AF37]"></i>
+            </div>
+            
+            <h2 class="text-4xl font-black text-white mb-12 uppercase tracking-tighter">Como <span class="text-[#D4AF37]">Funciona</span></h2>
+            
+            <div class="space-y-10">
+                <div class="flex gap-8 items-start">
+                    <span class="text-4xl font-black text-[#D4AF37]/30">01</span>
+                    <div>
+                        <h4 class="text-lg font-bold text-white uppercase mb-2">Acesso Intuitivo</h4>
+                        <p class="text-slate-400 font-medium leading-relaxed">Interface desenhada para que você foque no que importa: vender mais, sem distrações técnicas.</p>
+                    </div>
+                </div>
+                <div class="flex gap-8 items-start">
+                    <span class="text-4xl font-black text-[#D4AF37]/30">02</span>
+                    <div>
+                        <h4 class="text-lg font-bold text-white uppercase mb-2">Conteúdo Prático</h4>
+                        <p class="text-slate-400 font-medium leading-relaxed">Vídeos e ferramentas prontas para aplicar no seu dia a dia comercial imediatamente.</p>
+                    </div>
+                </div>
+                <div class="flex gap-8 items-start">
+                    <span class="text-4xl font-black text-[#D4AF37]/30">03</span>
+                    <div>
+                        <h4 class="text-lg font-bold text-white uppercase mb-2">Sempre Conectado</h4>
+                        <p class="text-slate-400 font-medium leading-relaxed">Acompanhe sua performance de qualquer lugar via App ou WebView oficial da FerTaise Tech.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-10 border-t border-white/5">
+                <a href="https://fertaisetech10.web.app/" target="_blank" class="inline-flex items-center gap-4 text-[#D4AF37] font-black uppercase tracking-[0.2em] text-sm hover:translate-x-2 transition-transform">
+                    Quero começar agora <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 text-center border-t border-white/5 bg-[#0a0805]">
+        <div class="max-w-7xl mx-auto px-6">
+            <img src="https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Logos%20de%20App%2FFerTaise.png?alt=media&token=ffcd9a64-9908-46c0-b6a6-b058b010e86c" class="h-10 mx-auto mb-10 opacity-30 grayscale hover:opacity-100 transition-all duration-700">
+            <div class="flex flex-wrap justify-center gap-8 mb-12 text-slate-500 text-[10px] font-black uppercase tracking-[0.3em]">
+                <a href="../../index.html" class="hover:text-[#D4AF37]">Página Inicial</a>
+                <a href="/privacy.html" class="hover:text-[#D4AF37]">Privacidade</a>
+                <a href="/terms.html" class="hover:text-[#D4AF37]">Termos</a>
+            </div>
+            <p class="text-slate-700 text-[10px] font-black uppercase tracking-[0.5em]">© 2025 FerTaise Tech | O Padrão Ouro do Software</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating -->
+    <a href="https://wa.me/5512997569426" target="_blank" class="fixed bottom-8 right-8 z-[200] w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center text-white text-3xl shadow-[0_0_30px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform active:scale-95 group">
+        <i class="fab fa-whatsapp"></i>
+        <span class="absolute right-full mr-4 bg-white text-[#0a0805] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">Comercial VIP</span>
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+    "hosting": {
+        "public": "deploy_static",
+        "ignore": [
+            "firebase.json",
+            "**/.*",
+            "**/node_modules/**"
+        ]
+    }
+}

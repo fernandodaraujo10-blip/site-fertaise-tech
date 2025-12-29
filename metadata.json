@@ -1,0 +1,8 @@
+{
+  "name": "Site - FerTaise Tech ",
+  "description": "Página central de produtos da FerTaise Tech - Apps, Sistemas e Páginas de Vendas otimizados para WebView.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FerTaise Tech | Soluções Digitais & IA</title>
+    <meta name="description"
+        content="FerTaise Tech: Apps personalizados, Inteligência Artificial e soluções digitais que resolvem as dores do seu negócio. Escalabilidade e inovação para empresas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --gold: #D4AF37;
+            --gold-glow: rgba(212, 175, 55, 0.5);
+            --dark: #000000;
+            --dark-glass: rgba(10, 10, 10, 0.6);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Apple-style Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: blur(10px);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* 3D Tilt Card Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.1s ease-out;
+        }
+
+        .tilt-inner {
+            transform: translateZ(20px);
+        }
+
+        /* Glow Effects */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Smooth Gradients */
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #92400E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        @keyframes pulse-slow {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.05);
+            }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-slow 6s infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body class="antialiased bg-[#000] text-[#f8fafc] font-sans selection:bg-[#D4AF37]/30 flex flex-col min-h-screen">
+
+    <!-- Branding Logo -->
+    <div class="fixed top-6 left-6 z-[200] hidden lg:block reveal active">
+        <img src="https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Logos%20de%20App%2FFerTaise.png?alt=media&token=ffcd9a64-9908-46c0-b6a6-b058b010e86c"
+            alt="FerTaise Tech" class="h-12 w-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]" />
+    </div>
+
+    <!-- Floating Action Button -->
+    <a href="https://wa.me/5512997569426" target="_blank"
+        class="fixed bottom-8 right-8 z-[200] w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center text-white text-3xl shadow-[0_0_30px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform active:scale-95 group animate-float">
+        <i class="fab fa-whatsapp"></i>
+        <span
+            class="absolute right-full mr-4 bg-white text-[#0a0805] text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">Falar
+            com Especialista</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-0 w-full z-[100] transition-all duration-700 border-b border-white/0 py-8 bg-transparent backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 lg:hidden">
+                <span class="text-xl font-black tracking-tighter uppercase">FerTaise <span
+                        class="text-[#D4AF37]">Tech</span></span>
+            </button>
+            <div class="hidden lg:block"></div>
+            <!-- Spacer for centered nav on large screens or left align adjustment -->
+
+            <div
+                class="hidden lg:flex space-x-12 items-center bg-black/30 px-10 py-4 rounded-full border border-white/5 backdrop-blur-md shadow-2xl">
+                <button onclick="navigateTo('home')"
+                    class="nav-link text-xs font-bold uppercase tracking-widest transition-all duration-300 text-slate-400 hover:text-white hover:scale-105"
+                    data-target="home">Início</button>
+                <button onclick="navigateTo('sobre')"
+                    class="nav-link text-xs font-bold uppercase tracking-widest transition-all duration-300 text-slate-400 hover:text-white hover:scale-105"
+                    data-target="sobre">A Empresa</button>
+                <button onclick="navigateTo('apps')"
+                    class="nav-link text-xs font-bold uppercase tracking-widest transition-all duration-300 text-slate-400 hover:text-white hover:scale-105"
+                    data-target="apps">Portfólio</button>
+                <button onclick="navigateTo('solucoes')"
+                    class="nav-link text-xs font-bold uppercase tracking-widest transition-all duration-300 text-slate-400 hover:text-white hover:scale-105"
+                    data-target="solucoes">Soluções AI</button>
+                <button onclick="navigateTo('contato')"
+                    class="bg-white/10 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                    Consultoria VIP
+                </button>
+            </div>
+
+            <button onclick="toggleMenu()" class="lg:hidden text-[#C9A24D] text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- HOME SECTION -->
+        <div id="home" class="page-section">
+            <section class="relative pt-40 pb-32 px-6 overflow-hidden min-h-screen flex items-center justify-center">
+                <!-- 3D Abstract Background -->
+                <div class="absolute inset-0 bg-[#000] overflow-hidden">
+                    <div
+                        class="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] bg-[#D4AF37]/10 blur-[120px] rounded-full animate-pulse-slow">
+                    </div>
+                    <div class="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] bg-blue-600/10 blur-[120px] rounded-full animate-pulse-slow"
+                        style="animation-delay: 2s;"></div>
+                    <div
+                        class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay">
+                    </div>
+                </div>
+
+                <div class="max-w-5xl mx-auto w-full relative z-10 text-center">
+                    <div class="reveal">
+                        <div
+                            class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/5 border border-white/10 text-[#D4AF37] text-[10px] uppercase tracking-[0.3em] font-bold mb-10 backdrop-blur-md shadow-lg">
+                            <span class="flex h-2 w-2 rounded-full bg-[#D4AF37] shadow-[0_0_10px_#D4AF37]"></span>
+                            Inteligência Artificial & Apps Personalizados
+                        </div>
+                    </div>
+
+                    <h1 class="reveal text-6xl md:text-8xl lg:text-9xl font-black text-white leading-[0.9] mb-8 tracking-tighter"
+                        style="transition-delay: 100ms;">
+                        RESOLVEMOS <br />
+                        <span class="text-gradient-gold glow-text">SUAS DORES</span>
+                    </h1>
+
+                    <p class="reveal text-slate-400 text-lg md:text-2xl mb-14 leading-relaxed font-light max-w-2xl mx-auto"
+                        style="transition-delay: 200ms;">
+                        Não criamos apenas aplicativos. Desenvolvemos ecossistemas digitais personalizados que <b
+                            class="text-white">conectam IA ao seu negócio</b>, eliminam gargalos e multiplicam seus
+                        resultados.
+                    </p>
+
+                    <div class="reveal flex flex-col sm:flex-row gap-6 justify-center items-center"
+                        style="transition-delay: 300ms;">
+                        <button onclick="navigateTo('apps')"
+                            class="group relative px-12 py-5 bg-[#C9A24D] rounded-full font-black text-black text-sm uppercase tracking-widest overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(212,175,55,0.4)]">
+                            <span class="relative z-10">Ver Projetos Reais</span>
+                            <div
+                                class="absolute inset-0 bg-white/30 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            </div>
+                        </button>
+                        <button onclick="navigateTo('solucoes')"
+                            class="group px-12 py-5 bg-transparent border border-white/20 rounded-full text-white text-sm font-bold uppercase tracking-widest hover:bg-white/5 hover:border-white/40 transition-all hover:scale-105">
+                            Como Podemos Ajudar
+                        </button>
+                    </div>
+
+                    <!-- 3D Phone Mockup Placeholder or Abstract Element -->
+                    <div class="reveal mt-20 relative mx-auto w-full max-w-[900px] h-[400px] md:h-[600px] glass-panel rounded-[40px] border border-white/10 flex items-center justify-center overflow-hidden tilt-card"
+                        id="hero-card" style="transition-delay: 500ms;">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#C9A24D]/10 to-blue-500/10"></div>
+                        <img src="https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Vendedor%20de%20Sucesso%2FVendedor%20de%20Sucesso%202.png?alt=media&token=3fe2617e-5df6-4446-b546-c2d7871928a4"
+                            class="h-[80%] w-auto object-contain drop-shadow-2xl hover:scale-110 transition-transform duration-1000"
+                            alt="Vendedor de Sucesso">
+                        <div class="absolute bottom-10 left-10 text-left">
+                            <span class="text-[#D4AF37] text-xs font-bold uppercase tracking-widest">Case de
+                                Sucesso</span>
+                            <h3 class="text-3xl font-black text-white">Vendedor de Sucesso</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SOBRE SECTION -->
+        <div id="sobre" class="page-section hidden">
+            <section class="pt-48 pb-32 px-6 max-w-7xl mx-auto">
+                <div class="max-w-4xl mx-auto text-center reveal">
+                    <span class="text-[#D4AF37] text-xs font-black uppercase tracking-[0.4em] mb-6 block">Sobre
+                        Nós</span>
+                    <h2 class="text-5xl md:text-7xl font-black text-white mb-10 uppercase tracking-tighter">Muito Mais
+                        Que <span class="text-gradient-gold">Código</span></h2>
+
+                    <div
+                        class="text-xl md:text-2xl text-slate-400 leading-relaxed font-light mb-20 space-y-8 text-left">
+                        <p>
+                            No mundo atual, empresas que não inovam ficam para trás. A <strong
+                                class="text-white">FerTaise Tech</strong> nasceu com um propósito claro: ouvir as dores
+                            reais de empreendedores e transformar problemas complexos em softwares intuitivos e
+                            poderosos.
+                        </p>
+                        <p>
+                            Somos especialistas em conectar <strong class="text-white">Inteligência Artificial</strong>
+                            a processos de negócio, criando aplicativos que não apenas existem, mas que trabalham por
+                            você. Seja automatizando vendas, gerenciando equipes ou engajando clientes, nossa engenharia
+                            é feita sob medida para o seu sucesso.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6 text-left">
+                        <div class="tilt-card glass-panel p-8 rounded-3xl">
+                            <i class="fas fa-brain text-4xl text-[#C9A24D] mb-6"></i>
+                            <h4 class="text-white font-black uppercase tracking-widest text-sm mb-4">Inteligência
+                                Artificial</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">Integramos modelos de linguagem (LLMs) e
+                                automações inteligentes para dar "superpoderes" ao seu app.</p>
+                        </div>
+                        <div class="tilt-card glass-panel p-8 rounded-3xl">
+                            <i class="fas fa-fingerprint text-4xl text-[#C9A24D] mb-6"></i>
+                            <h4 class="text-white font-black uppercase tracking-widest text-sm mb-4">Personalização
+                                Total</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">Não entregamos "caixas prontas". Estudamos
+                                seu modelo de negócio para criar a ferramenta exata que você precisa.</p>
+                        </div>
+                        <div class="tilt-card glass-panel p-8 rounded-3xl">
+                            <i class="fas fa-rocket text-4xl text-[#C9A24D] mb-6"></i>
+                            <h4 class="text-white font-black uppercase tracking-widest text-sm mb-4">Escalabilidade</h4>
+                            <p class="text-slate-500 text-sm leading-relaxed">Arquitetura robusta preparada para crescer
+                                junto com sua empresa, do primeiro ao milhonésimo usuário.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SOLUCOES SECTION -->
+        <div id="solucoes" class="page-section hidden">
+            <section class="pt-48 pb-32 px-6 max-w-7xl mx-auto">
+                <div class="text-center mb-24 reveal">
+                    <span class="text-[#D4AF37] text-xs font-black uppercase tracking-[0.4em] mb-6 block">Como
+                        Resolvemos</span>
+                    <h2 class="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter">Soluções <span
+                            class="text-gradient-gold">Estratégicas</span></h2>
+                    <p class="text-slate-400 mt-6 max-w-2xl mx-auto text-lg">Da concepção ao lançamento, cuidamos de
+                        toda a jornada tecnológica para você focar no que importa: seu negócio.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="solutions-grid">
+                    <!-- Javascript will populate this with 3D cards -->
+                </div>
+
+                <div class="mt-24 text-center reveal">
+                    <button onclick="navigateTo('contato')"
+                        class="bg-[#C9A24D] text-[#0a0805] px-12 py-5 rounded-full font-black uppercase tracking-widest text-sm shadow-[0_0_30px_rgba(212,175,55,0.3)] hover:scale-105 transition-all">
+                        Agendar Diagnóstico Gratuito
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- APP SHOWCASE SECTION -->
+        <div id="apps" class="page-section hidden">
+            <section class="pt-48 pb-32 px-6 max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-10 reveal">
+                    <div class="max-w-xl">
+                        <span class="text-[#D4AF37] text-xs font-black uppercase tracking-[0.4em] mb-4 block">Nosso
+                            Legado</span>
+                        <h2 class="text-5xl font-black text-white mb-6 uppercase tracking-tighter">Portfólio <span
+                                class="text-gradient-gold">Premium</span></h2>
+                        <p class="text-slate-500 text-lg font-medium">Veja como transformamos ideias em realidade
+                            digital de alta performance.</p>
+                    </div>
+                    <div class="flex gap-4 overflow-x-auto no-scrollbar pb-4 p-2" id="categories-container">
+                        <!-- JS populated -->
+                    </div>
+                </div>
+
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 px-2 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:overflow-visible no-scrollbar"
+                    id="products-grid">
+                    <!-- JS populated with Tilt Cards -->
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTATO SECTION -->
+        <div id="contato" class="page-section hidden">
+            <section class="pt-48 pb-32 px-6 max-w-7xl mx-auto">
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-20">
+                    <div class="reveal">
+                        <span class="text-[#D4AF37] text-xs font-black uppercase tracking-[0.4em] mb-6 block">Vamos
+                            Conversar</span>
+                        <h2 class="text-5xl md:text-7xl font-black text-white mb-10 uppercase tracking-tighter">Tire sua
+                            Ideia <br /><span class="text-gradient-gold">do Papel</span></h2>
+                        <p class="text-xl text-slate-400 leading-relaxed font-light mb-12">
+                            Tem uma dor no seu negócio que a tecnologia pode resolver? Quer escalar sua operação com IA?
+                            Estamos prontos para ser seus parceiros estratégicos.
+                        </p>
+
+                        <div class="glass-panel p-8 rounded-3xl border-l-4 border-[#C9A24D]">
+                            <h4 class="text-white font-bold text-lg mb-2">Por que a FerTaise Tech?</h4>
+                            <p class="text-slate-400 text-sm">Porque não vendemos apenas código. Vendemos performance,
+                                design de elite e resultados mensuráveis.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-10 rounded-[40px] reveal" style="transition-delay: 200ms;">
+                        <h4 class="text-white font-black text-xl uppercase mb-10 tracking-tight">Solicite um Orçamento
+                        </h4>
+                        <form class="space-y-6" onsubmit="event.preventDefault()">
+                            <div>
+                                <label
+                                    class="block text-[10px] font-black uppercase tracking-widest text-[#D4AF37] mb-2">Seu
+                                    Nome</label>
+                                <input type="text"
+                                    class="w-full bg-black/40 border border-white/10 rounded-xl px-6 py-4 text-white focus:outline-none focus:border-[#D4AF37] transition-colors"
+                                    placeholder="Ex: João Silva" />
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[10px] font-black uppercase tracking-widest text-[#D4AF37] mb-2">Email
+                                    Profissional</label>
+                                <input type="email"
+                                    class="w-full bg-black/40 border border-white/10 rounded-xl px-6 py-4 text-white focus:outline-none focus:border-[#D4AF37] transition-colors"
+                                    placeholder="exemplo@empresa.com" />
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[10px] font-black uppercase tracking-widest text-[#D4AF37] mb-2">Qual
+                                    seu Desafio?</label>
+                                <textarea
+                                    class="w-full bg-black/40 border border-white/10 rounded-xl px-6 py-4 text-white h-32 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                                    placeholder="Conte-nos sobre sua dor ou ideia de app..."></textarea>
+                            </div>
+                            <button
+                                class="w-full bg-gradient-to-r from-[#C9A24D] to-[#D4AF37] text-[#0a0805] font-black uppercase tracking-widest py-5 rounded-xl shadow-lg hover:brightness-110 hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-1">Enviar
+                                Demanda</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-32 pb-12 px-6 border-t border-white/5 relative overflow-hidden">
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid md:grid-cols-4 gap-20 mb-24">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-10">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Logos%20de%20App%2FFerTaise.png?alt=media&token=ffcd9a64-9908-46c0-b6a6-b058b010e86c"
+                            class="h-10 w-auto" />
+                        <span class="text-2xl font-black tracking-tighter uppercase">FerTaise <span
+                                class="text-[#D4AF37]">Tech</span></span>
+                    </div>
+                    <p class="text-slate-500 max-w-sm mb-10 font-medium leading-relaxed">
+                        Transformando negócios através da tecnologia de ponta. Sua visão, nossa engenharia.
+                    </p>
+                    <div class="flex gap-6">
+                        <a href="#"
+                            class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0a0805] transition-all duration-300 border border-white/5 hover:scale-110"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0a0805] transition-all duration-300 border border-white/5 hover:scale-110"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="#"
+                            class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-[#C9A24D] hover:bg-[#C9A24D] hover:text-[#0a0805] transition-all duration-300 border border-white/5 hover:scale-110"><i
+                                class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-black text-xs uppercase tracking-[0.3em] mb-10">Navegação</h4>
+                    <ul class="space-y-4 text-slate-500 text-xs font-bold uppercase tracking-widest">
+                        <li><button onclick="navigateTo('sobre')" class="hover:text-[#D4AF37] transition-colors">A
+                                Empresa</button></li>
+                        <li><button onclick="navigateTo('apps')"
+                                class="hover:text-[#D4AF37] transition-colors">Portfólio</button></li>
+                        <li><button onclick="navigateTo('solucoes')"
+                                class="hover:text-[#D4AF37] transition-colors">Soluções AI</button></li>
+                        <li><button onclick="navigateTo('contato')" class="hover:text-[#D4AF37] transition-colors">Fale
+                                Conosco</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-black text-xs uppercase tracking-[0.3em] mb-10">Legal</h4>
+                    <ul class="space-y-4 text-slate-500 text-xs font-bold uppercase tracking-widest">
+                        <li><a href="/privacy.html" class="hover:text-[#D4AF37] transition-colors">Políticas de
+                                Privacidade</a></li>
+                        <li><a href="/terms.html" class="hover:text-[#D4AF37] transition-colors">Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-slate-600 text-[10px] font-black uppercase tracking-[0.5em]">© 2025 FerTaise Tech | Elite
+                    Software Engineering (v4.1 Updated)</p>
+                <p class="text-slate-600 text-[10px] font-black uppercase tracking-[0.5em]">Mérida • SP • Global</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile MenuOverlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[210] bg-[#050505]/98 backdrop-blur-2xl transition-all duration-700 flex flex-col p-12 opacity-0 pointer-events-none transform translate-x-full">
+        <div class="flex justify-between items-center mb-24">
+            <span class="text-xl font-black uppercase tracking-tighter">FerTaise <span
+                    class="text-[#D4AF37]">Tech</span></span>
+            <button onclick="toggleMenu()"
+                class="text-[#C9A24D] text-5xl font-thin hover:rotate-90 transition-transform">&times;</button>
+        </div>
+        <div class="flex flex-col gap-10 text-4xl font-black uppercase tracking-tighter">
+            <button onclick="navigateTo('home'); toggleMenu()"
+                class="text-left hover:text-[#D4AF37] hover:pl-4 transition-all">Início</button>
+            <button onclick="navigateTo('sobre'); toggleMenu()"
+                class="text-left hover:text-[#D4AF37] hover:pl-4 transition-all">A Empresa</button>
+            <button onclick="navigateTo('apps'); toggleMenu()"
+                class="text-left hover:text-[#D4AF37] hover:pl-4 transition-all">Portfólio</button>
+            <button onclick="navigateTo('solucoes'); toggleMenu()"
+                class="text-left hover:text-[#D4AF37] hover:pl-4 transition-all">Soluções AI</button>
+            <button onclick="navigateTo('contato'); toggleMenu()"
+                class="text-[#D4AF37] text-left hover:pl-4 transition-all">Consultoria</button>
+        </div>
+    </div>
+
+    <script>
+        // Constants Data
+        const PRODUCTS = [
+            {
+                id: 'banco-milionario-br',
+                name: 'Banco Milionário BR',
+                description: 'Aplicativo estratégico de gamificação financeira.',
+                tags: ['Jogos', 'Educação', 'Finanças'],
+                pageUrl: '/apps/banco-milionario-br/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Banco%20Milion%C3%A1rio%20Br%2FBanco%20Milionario%20Br.png?alt=media&token=319405bc-bf5d-434f-9ac7-b7d1e422e94c',
+                category: 'Jogos'
+            },
+            {
+                id: 'exegese-pura-simples',
+                name: 'Exegese Pura e Simples',
+                description: 'Estudo bíblico profundo com interface imersiva.',
+                tags: ['Teológico', 'Bíblia', 'Estudo'],
+                pageUrl: '/apps/exegese-pura-simples/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Exegese%20Pura%20e%20Simples%2FExegese%20Pura%20e%20Simples.png?alt=media&token=17d1c6ab-4b6c-46db-b50c-dcb0ef5f74b3',
+                category: 'Teológico'
+            },
+            {
+                id: 'igrejas-do-reino-app',
+                name: 'Igrejas do Reino',
+                description: 'Gestão institucional e comunicação para igrejas.',
+                tags: ['Teológico', 'Institucional', 'Igreja'],
+                pageUrl: '/apps/igrejas-do-reino-app/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/IgrejasDoReino%2FIgrejas%20do%20Reino%20App.jpg?alt=media&token=9d9f023b-bd9f-4a5f-8c74-42f86189f316',
+                category: 'Teológico'
+            },
+            {
+                id: 'footchampions',
+                name: 'FootChampions',
+                description: 'Esportes, estatísticas e desafios em tempo real.',
+                tags: ['Jogos', 'Esporte', 'Futebol'],
+                pageUrl: '/apps/footchampions/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/FootChampions%2FFootChampions.png?alt=media&token=8698f5ea-73ca-4a22-8782-c9bdf29bfb1e',
+                category: 'Jogos'
+            },
+            {
+                id: 'mobiliario-ai-pro',
+                name: 'Mobiliário AI Pro',
+                description: 'Inteligência Artificial aplicada a projetos de arquitetura.',
+                tags: ['Cliente', 'Arquitetura', 'IA'],
+                pageUrl: '/apps/mobiliario-ai-pro/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/13-Mobili%C3%A1rio%20Ai%20Pro%2FMobili%C3%A1rio%20Ai%20Pro.png?alt=media&token=eb697274-aebf-4a53-8d49-f72f92cb7130',
+                category: 'Cliente'
+            },
+            {
+                id: 'vendedor-de-sucesso',
+                name: 'Vendedor de Sucesso',
+                description: 'Treinamento comercial focado em alta performance.',
+                tags: ['Digital', 'Vendas', 'Treinamento'],
+                pageUrl: 'https://fertaisetech10.web.app/',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Vendedor%20de%20Sucesso%2FVendedor%20de%20Sucesso%202.png?alt=media&token=3fe2617e-5df6-4446-b546-c2d7871928a4',
+                category: 'Digital'
+            },
+            {
+                id: 'ze-da-piscina',
+                name: 'Zé da Piscina',
+                description: 'App eficiente para gestão de serviços e manutenção.',
+                tags: ['Cliente', 'Serviços', 'Manutenção'],
+                pageUrl: '/apps/ze-da-piscina/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Z%C3%A9%20da%20Pisicina%2FZ%C3%A9%20da%20Piscina.png?alt=media&token=a8532abe-5646-4b41-b1d9-d278b6a53cf6',
+                category: 'Cliente'
+            },
+            {
+                id: 'psiclinica',
+                name: 'Psiclínica',
+                description: 'Plataforma segura para clínicas de psicologia.',
+                tags: ['Cliente', 'Saúde', 'Psicologia'],
+                pageUrl: '/apps/psiclinica/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/1-PsiCl%C3%ADnica%2FPsiclinica.png?alt=media&token=ecc0d3c9-d88d-4ba2-818c-84397dc5662b',
+                category: 'Cliente'
+            },
+            {
+                id: 'casa-da-ka',
+                name: 'Casa da Ká',
+                description: 'Delivery gastronômico com experiência premium.',
+                tags: ['Cliente', 'Delivery', 'Alimentos'],
+                pageUrl: '/apps/casa-da-ka/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Casa%20da%20Ka%2FApp%2FLogo.jpg?alt=media&token=ab99cbbb-5759-47f5-a7b1-b5420ef7ced8',
+                category: 'Cliente'
+            },
+            {
+                id: 'pit-stop-lava-car',
+                name: 'Pit Stop Lava Car',
+                description: 'Agendamento e gestão para serviços automotivos.',
+                tags: ['Cliente', 'Automotivo', 'Serviços'],
+                pageUrl: '/apps/pit-stop-lava-car/index.html',
+                imageUrl: 'https://firebasestorage.googleapis.com/v0/b/gen-lang-client-0420780722.firebasestorage.app/o/Logos%20de%20App%2FApp%20Lava%20Rapido%2FPit%20Stop%20-%20Lava%20Car.png?alt=media&token=5a4d5919-917f-432e-89a5-2e2678508b8b',
+                category: 'Cliente'
+            }
+        ];
+
+        const CATEGORIES = ['Todos', 'Jogos', 'Teológico', 'Cliente', 'Digital'];
+
+        const SOLUTIONS = [
+            { title: 'Inteligência Artificial', desc: 'Integração de LLMs e chatbots inteligentes que entendem e falam com seu cliente 24/7.' },
+            { title: 'Apps Sob Medida', desc: 'Desenvolvimento focado na dor específica do seu negócio, sem funcionalidades inúteis.' },
+            { title: 'Plataformas SaaS', desc: 'Sistemas escaláveis para você vender sua própria solução para milhares de clientes.' },
+            { title: 'Automação de Processos', desc: 'Elimine tarefas manuais conectando seu app a APIs, bancos de dados e CRMs.' },
+            { title: 'Consultoria Estratégica', desc: 'Não apenas codamos. Desenhamos a jornada digital do seu produto para maximizar conversão.' },
+            { title: 'Design de Alta Performance', desc: 'Interfaces intuitivas, luxuosas e pensadas para retenção de usuários.' }
+        ];
+
+        let activeCategory = 'Todos';
+
+        // Vanilla Tilt Logic
+        function initTilt() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -10; // Max rotation deg
+                    const rotateY = ((x - centerX) / centerX) * 10;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                });
+            });
+        }
+
+        // Scroll Observer
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSolutions();
+            renderCategories();
+            renderProducts();
+            initTilt();
+            initScrollReveal();
+
+            // Scroll Listener
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-4', 'bg-black/80', 'backdrop-blur-xl', 'border-white/10');
+                    navbar.classList.remove('py-8', 'bg-transparent', 'border-white/0');
+                } else {
+                    const homeSection = document.getElementById('home');
+                    if (!homeSection.classList.contains('hidden')) {
+                        navbar.classList.remove('py-4', 'bg-black/80', 'backdrop-blur-xl', 'border-white/10');
+                        navbar.classList.add('py-8', 'bg-transparent', 'border-white/0');
+                    }
+                }
+            });
+        });
+
+        // Navigation
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            const target = document.getElementById(pageId);
+            target.classList.remove('hidden');
+
+            // Re-trigger animations for the new section
+            target.querySelectorAll('.reveal').forEach(el => {
+                el.classList.remove('active');
+                setTimeout(() => el.classList.add('active'), 100);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.getAttribute('data-target') === pageId) {
+                    btn.classList.add('text-white');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('text-white');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            const navbar = document.getElementById('navbar');
+            if (pageId !== 'home') {
+                navbar.classList.add('py-4', 'bg-black/80', 'backdrop-blur-xl', 'border-white/10');
+                navbar.classList.remove('py-8', 'bg-transparent', 'border-white/0');
+            } else if (window.scrollY <= 50) {
+                navbar.classList.remove('py-4', 'bg-black/80', 'backdrop-blur-xl', 'border-white/10');
+                navbar.classList.add('py-8', 'bg-transparent', 'border-white/0');
+            }
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('opacity-0')) {
+                menu.classList.remove('opacity-0', 'pointer-events-none', 'translate-x-full');
+                menu.classList.add('opacity-100', 'pointer-events-auto', 'translate-x-0');
+            } else {
+                menu.classList.add('opacity-0', 'pointer-events-none', 'translate-x-full');
+                menu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-x-0');
+            }
+        }
+
+        function renderSolutions() {
+            const container = document.getElementById('solutions-grid');
+            if (!container) return;
+            container.innerHTML = SOLUTIONS.map(s => `
+                <div class="tilt-card glass-panel p-10 rounded-[32px] hover:border-[#D4AF37]/50 transition-all group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37]/10 blur-[50px] rounded-full translate-x-1/2 -translate-y-1/2 group-hover:bg-[#D4AF37]/20 transition-all"></div>
+                    <h4 class="text-white font-black text-xl mb-6 uppercase tracking-tight group-hover:text-[#D4AF37] transition-colors relative z-10">${s.title}</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed relative z-10">${s.desc}</p>
+                </div>
+            `).join('');
+            initTilt(); // Re-init tilt for new elements
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            if (!container) return;
+            container.innerHTML = CATEGORIES.map(cat => `
+                <button 
+                    onclick="setActiveCategory('${cat}')"
+                    class="whitespace-nowrap px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all ${activeCategory === cat
+                    ? 'bg-[#C9A24D] text-[#0a0805] shadow-[0_0_20px_rgba(212,175,55,0.4)] scale-105'
+                    : 'bg-white/5 text-slate-500 hover:bg-white/10 border border-white/5 hover:text-white'
+                }"
+                >
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function setActiveCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('products-grid');
+            if (!container) return;
+
+            const filtered = activeCategory === 'Todos' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCategory);
+
+            container.innerHTML = filtered.map(product => {
+                const isExternal = product.pageUrl.startsWith('http');
+                return `
+                <div class="tilt-card group relative bg-[#0a0805] rounded-[32px] overflow-hidden border border-[#C9A24D]/10 hover:border-[#D4AF37]/40 transition-all duration-500 flex flex-col h-full hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)] reveal min-w-[85vw] md:min-w-0 snap-center">
+                    <div class="relative w-full aspect-square overflow-hidden bg-[#000]">
+                        <img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 p-8" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0805] via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 right-4 px-3 py-1 bg-white/10 backdrop-blur-md border border-white/10 text-white text-[9px] uppercase font-black tracking-widest rounded-lg">${product.category}</span>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow relative">
+                        <h3 class="text-xl font-black text-white mb-3 tracking-tight group-hover:text-[#D4AF37] transition-colors">${product.name}</h3>
+                        <p class="text-slate-500 text-sm mb-8 flex-grow leading-relaxed line-clamp-2 font-medium">${product.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            ${product.tags.slice(0, 3).map(tag => `
+                                <span class="text-[9px] font-bold uppercase tracking-widest px-2 py-1 rounded bg-[#C9A24D]/5 text-[#C9A24D] border border-[#C9A24D]/10">${tag}</span>
+                            `).join('')}
+                        </div>
+                        <a href="${product.pageUrl}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="w-full bg-white/5 text-white border border-white/10 hover:bg-[#C9A24D] hover:text-black hover:border-[#C9A24D] text-xs font-black uppercase tracking-widest py-4 rounded-xl text-center transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                            ${isExternal ? 'Acessar' : 'Detalhes'} <i class="fas fa-arrow-right text-[10px] transform group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            `}).join('');
+
+            initTilt(); // Re-init tilt for new elements
+            initScrollReveal(); // Re-init scroll reveal
+        }
+    </script>
+</body>
+
+</html>
